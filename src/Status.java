@@ -1,14 +1,14 @@
 public class Status {
     private int life = 3;
     private int score = 0;
-    public enum Game_Status {
+    public enum Game_State {
         READY,
         RUNNING,
         PAUSED,
         VICTORY,
         GAME_OVER
     }
-    private Game_Status cur_status = Game_Status.READY;
+    private Game_State cur_state = Game_State.READY;
 
 
     public int getScore() {
@@ -27,11 +27,11 @@ public class Status {
         this.life = life;
     }
 
-    public Game_Status getStatus(){
-        return cur_status;
+    public Game_State getState(){
+        return cur_state;
     }
 
-    public void setStatus(Game_Status new_status){
-        cur_status = new_status;
+    public void setStatus(Game_State new_status){
+        cur_state = new_status;
     }
 }
