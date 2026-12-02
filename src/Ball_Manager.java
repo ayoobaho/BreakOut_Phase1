@@ -41,7 +41,7 @@ public class Ball_Manager {
         ball.setAngle(0);
     }
 
-    public void reflect(Ball ball, Paddle paddle){
+    public void paddle_reflect(Ball ball, Paddle paddle){
         double half_width = paddle.getWidth()/2.0;
         double paddle_center = paddle.getX()+half_width;
         double ball_center = ball.getCenter_x();
@@ -56,7 +56,7 @@ public class Ball_Manager {
         ball.setVelocity_y(-Math.abs(speed*Math.cos(angle)));
     }
 
-    public void paddle_collision(Ball ball, Paddle paddle, double prevY) {
+    public void paddle_collision(Ball ball, Paddle paddle, double prevY){
         boolean moves_down = ball.getVelocity_y()>0;
         boolean horizontal_overlap = ball.getCenter_x()+ball.getRADIUS()>=paddle.getX() &&
                 ball.getCenter_x()-ball.getRADIUS()<=paddle.getX()+ paddle.getWidth();
@@ -67,7 +67,7 @@ public class Ball_Manager {
 
         if (moves_down && horizontal_overlap && (crosses_top || current_overlap) ){
             ball.setY(paddle.getY()-2*ball.getRADIUS());
-            reflect(ball, paddle);
+            paddle_reflect(ball, paddle);
         }
     }
 }
