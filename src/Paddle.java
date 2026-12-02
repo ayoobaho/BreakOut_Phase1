@@ -30,4 +30,20 @@ public class Paddle {
     public void setX(double x) {
         this.x = x;
     }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public Color getColor() {
+        return color;
+    }
 }

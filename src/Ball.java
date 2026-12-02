@@ -1,7 +1,7 @@
 import java.awt.*;
 
 public class Ball {
-     private static final double  RADIUS = 8;
+     private final double  RADIUS = 8;
      private double x;
      private double y;
      private double velocity_x;
@@ -69,5 +69,13 @@ public class Ball {
 
     public double getNet_velocity() {
         return Math.sqrt(Math.pow(velocity_x,2) + Math.pow(velocity_y,2));
+    }
+
+    public double getRADIUS() {
+        return RADIUS;
+    }
+
+    public Color getColor() {
+        return color;
     }
 }
