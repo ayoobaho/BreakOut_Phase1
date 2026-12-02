@@ -1,8 +1,8 @@
 import java.awt.*;
 
 public class Brick {
-    private final double height = 85;
-    private final double width = 25;
+    private final double height = 25;
+    private final double width = 85;
     private double x;
     private double y;
     private int health = 2;
