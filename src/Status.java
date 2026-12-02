@@ -10,7 +10,7 @@ public class Status {
     }
     private Game_State cur_state = Game_State.READY;
 
-
+    //getter and setter
     public int getScore() {
         return score;
     }

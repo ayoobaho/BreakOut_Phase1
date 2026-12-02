@@ -9,6 +9,16 @@ public class Ball {
      private double angle;
      private final Color color = Color.YELLOW;
 
+     //constructor
+     public Ball(){
+         x = 400-RADIUS;
+         y = 545-2*RADIUS;
+         angle = 0;
+         velocity_x = 0;
+         velocity_y = 0;
+     }
+
+    //getter and setter
     public double getX() {
         return x;
     }

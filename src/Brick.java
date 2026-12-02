@@ -8,6 +8,14 @@ public class Brick {
     private int health = 2;
     private Color color;
 
+    //constructor
+    public Brick(double x, double y, Color color){
+        this.x = x;
+        this.y = y;
+        this.color = color;
+    }
+
+    //getter and setter
     public double getX() {
         return x;
     }

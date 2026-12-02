@@ -8,6 +8,13 @@ public class Paddle {
     private double speed;
     private final Color color = Color.CYAN;
 
+    //constructor
+    public Paddle(){
+        x = 400-width/2;
+        speed = 8;
+    }
+
+    //getter and setter
     public double getSpeed() {
         return speed;
     }
