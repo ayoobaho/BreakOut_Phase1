@@ -70,4 +70,38 @@ public class Ball_Manager {
             paddle_reflect(ball, paddle);
         }
     }
+
+    public void brick_reflect(Ball ball, double close_x, double close_y){
+        double diff_x = Math.abs(ball.getX()-close_x);
+        double diff_y = Math.abs(ball.getY()-close_y);
+        if (diff_x>diff_y){
+            double new_velocity = -ball.getVelocity_x();
+            ball.setVelocity_x(new_velocity);
+        }
+        if (diff_x<diff_y){
+            double new_velocity = -ball.getVelocity_y();
+            ball.setVelocity_y(new_velocity);
+        }
+        else{
+            double new_velocity_x = -ball.getVelocity_x();
+            double new_velocity_y = -ball.getVelocity_y();
+            ball.setVelocity_x(new_velocity_x);
+            ball.setVelocity_y(new_velocity_y);
+        }
+
+    }
+
+    public void brick_collision(Ball ball, Brick brick){
+        double close_x;
+        if (ball.getCenter_x() < brick.getX()) close_x = brick.getX();
+        else close_x = Math.min(ball.getCenter_x(), brick.getX()+ brick.getWidth());
+        double close_y;
+        if (ball.getCenter_y() < brick.getY()) close_y = brick.getY();
+        else close_y = Math.min(ball.getCenter_y(), brick.getY()+ brick.getHeight());
+        double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
+                Math.pow(ball.getCenter_y()-close_y, 2) );
+        if (dist <= ball.getRADIUS()) brick_reflect(ball, close_x, close_y);
+
+
+    }
 }

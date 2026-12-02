@@ -8,10 +8,13 @@ public class BreakOut extends GraphicsProgram{
     GRect shapePaddle;
     Ball ball;
     GOval shapeBall;
+    Brick brick;
+    GRect shapeBrick;
     Status status;
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
     Status_Manager status_manager;
+    Brick_Manager brick_manager;
 
     public void run(){
         setSize(800+14,600+60);
@@ -22,9 +25,12 @@ public class BreakOut extends GraphicsProgram{
         paddle_manager = new Paddle_Manager();
         ball_manager = new Ball_Manager();
         status_manager = new Status_Manager();
+        brick = new Brick(100, 200, Color.MAGENTA);
+        brick_manager = new Brick_Manager();
 
         drawPaddle();
         drawBall();
+        drawBrick();
 
         addKeyListeners();
 
@@ -105,5 +111,13 @@ public class BreakOut extends GraphicsProgram{
         shapeBall.setFillColor(ball.getColor());
         shapeBall.setColor(ball.getColor());
         add(shapeBall);
+    }
+
+    public void drawBrick(){
+        shapeBrick = new GRect(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
+        shapeBrick.setFilled(true);
+        shapeBrick.setFillColor(brick.getColor());
+        shapeBrick.setColor(brick.getColor());
+        add(shapeBrick);
     }
 }
