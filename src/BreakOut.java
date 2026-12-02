@@ -8,16 +8,20 @@ public class BreakOut extends GraphicsProgram{
     GRect shapePaddle;
     Ball ball;
     GOval shapeBall;
+    Status status;
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
+    Status_Manager status_manager;
 
     public void run(){
         setSize(800+14,600+60);
 
         paddle = new Paddle();
         ball = new Ball();
+        status = new Status();
         paddle_manager = new Paddle_Manager();
         ball_manager = new Ball_Manager();
+        status_manager = new Status_Manager();
 
         drawPaddle();
         drawBall();
@@ -26,28 +30,50 @@ public class BreakOut extends GraphicsProgram{
     }
 
     public void keyPressed(KeyEvent e){
-        if (e.getKeyCode() == KeyEvent.VK_RIGHT){
-            paddle_manager.move_right(paddle);
-            shapePaddle.setLocation(paddle.getX(), paddle.getY());
+        if (status.getState() == Status.Game_State.READY){
+            if (e.getKeyCode() == KeyEvent.VK_RIGHT){
+                paddle_manager.move_right(paddle);
+                double new_x = paddle.getX()-ball.getRADIUS()+paddle.getWidth()/2.0;
+                ball.setX(new_x);
+                shapePaddle.setLocation(paddle.getX(), paddle.getY());
+                shapeBall.setLocation(ball.getX(), ball.getY());
+            }
+            if (e.getKeyCode() == KeyEvent.VK_LEFT){
+                paddle_manager.move_left(paddle);
+                double new_x = paddle.getX()-ball.getRADIUS()+paddle.getWidth()/2.0;
+                ball.setX(new_x);
+                shapePaddle.setLocation(paddle.getX(), paddle.getY());
+                shapeBall.setLocation(ball.getX(), ball.getY());
+            }
         }
-        if (e.getKeyCode() == KeyEvent.VK_LEFT){
-            paddle_manager.move_left(paddle);
-            shapePaddle.setLocation(paddle.getX(), paddle.getY());
+        if (status.getState() == Status.Game_State.RUNNING){
+            if (e.getKeyCode() == KeyEvent.VK_RIGHT){
+                paddle_manager.move_right(paddle);
+                shapePaddle.setLocation(paddle.getX(), paddle.getY());
+            }
+            if (e.getKeyCode() == KeyEvent.VK_LEFT){
+                paddle_manager.move_left(paddle);
+                shapePaddle.setLocation(paddle.getX(), paddle.getY());
+            }
         }
-        if (e.getKeyCode() == KeyEvent.VK_SPACE){
+
+        if (e.getKeyCode() == KeyEvent.VK_SPACE && (status.getState() == Status.Game_State.READY)){
+            status.setStatus(Status.Game_State.RUNNING);
             ball_manager.bounce_off_paddle(ball);
+            ball_manager.move(ball);
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
 
+        if (e.getKeyCode() == KeyEvent.VK_P){
+            status_manager.pause_resume_game(status);
+        }
+        if (e.getKeyCode() == KeyEvent.VK_R) {
+            status_manager.reset_game(status);
+        }
     }
     public void keyReleased(KeyEvent e){
         return;
     }
-
-//    public void keyTyped(KeyEvent e){
-//        if (e.getKeyCode() == KeyEvent.VK_P) return;
-//        if (e.getKeyCode() == KeyEvent.VK_R) return;
-//    }
 
 
     public void drawPaddle(){

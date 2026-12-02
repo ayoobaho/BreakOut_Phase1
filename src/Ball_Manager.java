@@ -29,7 +29,8 @@ public class Ball_Manager {
 
     public void bounce_off_paddle(Ball ball){
         ball.setVelocity_x(rgen.nextDouble(-3,3));
-        ball.setVelocity_y(rgen.nextDouble(-5,-3));
+        if (ball.getVelocity_x() == 0) ball.setVelocity_x(3);
+        ball.setVelocity_y(rgen.nextDouble(-6,-3));
     }
 
     public void reset_state(Ball ball, Paddle paddle){
