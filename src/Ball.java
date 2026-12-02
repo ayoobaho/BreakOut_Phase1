@@ -1,14 +1,11 @@
 import java.awt.*;
 
 public class Ball {
-     private final double  radious = 8;
+     private static final double  RADIUS = 8;
      private double x;
      private double y;
-     private double center_x;
-     private double center_y;
      private double velocity_x;
      private double velocity_y;
-     private double net_velocity = Math.sqrt(Math.pow(velocity_x,2) + Math.pow(velocity_y,2));
      private double angle;
      private final Color color = Color.YELLOW;
 
@@ -53,10 +50,14 @@ public class Ball {
     }
 
     public double getCenter_x() {
-        return x+radious;
+        return x+RADIUS;
     }
 
     public double getCenter_y() {
-        return y+radious;
+        return y+RADIUS;
+    }
+
+    public double getNet_velocity() {
+        return Math.sqrt(Math.pow(velocity_x,2) + Math.pow(velocity_y,2));
     }
 }
