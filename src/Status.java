@@ -2,13 +2,13 @@ public class Status {
     private int life = 3;
     private int score = 0;
     public enum Game_Status {
-        Ready,
-        Running,
-        Paused,
-        Victory,
-        Game_Over
+        READY,
+        RUNNING,
+        PAUSED,
+        VICTORY,
+        GAME_OVER
     }
-    private Game_Status cur_status = Game_Status.Ready;
+    private Game_Status cur_status = Game_Status.READY;
 
 
     public int getScore() {
