@@ -1,12 +1,12 @@
 import java.awt.*;
 
 public class Paddle {
-    final double height = 15;
-    final double width = 100;
+    private final double height = 15;
+    private final double width = 100;
     double x;
-    final double y = 545;
-    double speed;
-    final Color color = Color.CYAN;
+    private final double y = 545;
+    private double speed;
+    private final Color color = Color.CYAN;
 
     public double getSpeed() {
         return speed;

@@ -1,12 +1,12 @@
 import java.awt.*;
 
 public class Brick {
-    final double height = 85;
-    final double width = 25;
-    double x;
-    double y;
-    int health = 2;
-    Color color;
+    private final double height = 85;
+    private final double width = 25;
+    private double x;
+    private double y;
+    private int health = 2;
+    private Color color;
 
     public double getX() {
         return x;
