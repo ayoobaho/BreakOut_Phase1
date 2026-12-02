@@ -7,7 +7,9 @@ public class BreakOut extends GraphicsProgram{
     Paddle paddle;
     GRect shapePaddle;
     Ball ball;
+    GOval shapeBall;
     Paddle_Manager paddle_manager;
+    Ball_Manager ball_manager;
 
     public void run(){
         setSize(800+14,600+60);
@@ -15,6 +17,7 @@ public class BreakOut extends GraphicsProgram{
         paddle = new Paddle();
         ball = new Ball();
         paddle_manager = new Paddle_Manager();
+        ball_manager = new Ball_Manager();
 
         drawPaddle();
         drawBall();
@@ -25,11 +28,17 @@ public class BreakOut extends GraphicsProgram{
     public void keyPressed(KeyEvent e){
         if (e.getKeyCode() == KeyEvent.VK_RIGHT){
             paddle_manager.move_right(paddle);
+            shapePaddle.setLocation(paddle.getX(), paddle.getY());
         }
         if (e.getKeyCode() == KeyEvent.VK_LEFT){
             paddle_manager.move_left(paddle);
+            shapePaddle.setLocation(paddle.getX(), paddle.getY());
         }
-        shapePaddle.setLocation(paddle.getX(), paddle.getY());
+        if (e.getKeyCode() == KeyEvent.VK_SPACE){
+            ball_manager.bounce_off_paddle(ball);
+            shapeBall.setLocation(ball.getX(), ball.getY());
+        }
+
     }
     public void keyReleased(KeyEvent e){
         return;
@@ -50,7 +59,7 @@ public class BreakOut extends GraphicsProgram{
     }
 
     public void drawBall(){
-        GOval shapeBall = new GOval(ball.getX(), ball.getY(), 2*ball.getRADIUS(), 2*ball.getRADIUS());
+        shapeBall = new GOval(ball.getX(), ball.getY(), 2*ball.getRADIUS(), 2*ball.getRADIUS());
         shapeBall.setFilled(true);
         shapeBall.setFillColor(ball.getColor());
         shapeBall.setColor(ball.getColor());
