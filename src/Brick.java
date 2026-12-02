@@ -31,4 +31,8 @@ public class Brick {
     public void setHealth(int health) {
         this.health = health;
     }
+
+    public void setColor(Color color){
+        this.color = color;
+    }
 }
