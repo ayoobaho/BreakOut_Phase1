@@ -43,4 +43,16 @@ public class Brick {
     public void setColor(Color color){
         this.color = color;
     }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public double getWidth() {
+        return width;
+    }
 }
