@@ -58,12 +58,14 @@ public class Ball_Manager {
 
     public void paddle_collision(Ball ball, Paddle paddle, double prevY) {
         boolean moves_down = ball.getVelocity_y()>0;
-        boolean crosses_top = ball.getY()+2*ball.getRADIUS() >= paddle.getY() &&
-                prevY+2*ball.getRADIUS() < paddle.getY();
         boolean horizontal_overlap = ball.getCenter_x()+ball.getRADIUS()>=paddle.getX() &&
                 ball.getCenter_x()<=paddle.getX()+ paddle.getWidth();
+        boolean crosses_top = ball.getY()+2*ball.getRADIUS() >= paddle.getY() &&
+                prevY+2*ball.getRADIUS() < paddle.getY();
+        boolean current_overlap = ball.getY()+2*ball.getRADIUS() >= paddle.getY() &&
+                ball.getY() <= paddle.getY()+ paddle.getHeight();
 
-        if (moves_down && crosses_top && horizontal_overlap){
+        if (moves_down && horizontal_overlap && (crosses_top || current_overlap) ){
             ball.setY(paddle.getY()-2*ball.getRADIUS());
             reflect(ball, paddle);
         }
