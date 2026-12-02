@@ -78,7 +78,7 @@ public class Ball_Manager {
             double new_velocity = -ball.getVelocity_x();
             ball.setVelocity_x(new_velocity);
         }
-        if (diff_x<diff_y){
+        else if (diff_x<diff_y){
             double new_velocity = -ball.getVelocity_y();
             ball.setVelocity_y(new_velocity);
         }
