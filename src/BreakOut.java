@@ -47,6 +47,7 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
+            ball_manager.brick_collision(ball, brick);
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
     }
