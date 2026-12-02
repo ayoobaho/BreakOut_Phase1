@@ -34,7 +34,7 @@ public class Ball_Manager {
 
     public void reset_state(Ball ball, Paddle paddle){
         ball.setX(paddle.getX() + (paddle.getWidth()/2.0) - ball.getRADIUS());
-        ball.setY(paddle.getY() 2*ball.getRADIUS());
+        ball.setY(paddle.getY() - 2*ball.getRADIUS());
         ball.setVelocity_x(0);
         ball.setVelocity_y(0);
         ball.setAngle(0);
