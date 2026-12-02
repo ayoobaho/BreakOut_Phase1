@@ -5,21 +5,44 @@ import java.awt.event.KeyEvent;
 
 public class BreakOut extends GraphicsProgram{
     Paddle paddle;
+    GRect shapePaddle;
     Ball ball;
+    Paddle_Manager paddle_manager;
 
     public void run(){
         setSize(800+14,600+60);
 
         paddle = new Paddle();
         ball = new Ball();
+        paddle_manager = new Paddle_Manager();
 
         drawPaddle();
         drawBall();
+
+        addKeyListeners();
     }
+
+    public void keyPressed(KeyEvent e){
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT){
+            paddle_manager.move_right(paddle);
+        }
+        if (e.getKeyCode() == KeyEvent.VK_LEFT){
+            paddle_manager.move_left(paddle);
+        }
+        shapePaddle.setLocation(paddle.getX(), paddle.getY());
+    }
+    public void keyReleased(KeyEvent e){
+        return;
+    }
+
+//    public void keyTyped(KeyEvent e){
+//        if (e.getKeyCode() == KeyEvent.VK_P) return;
+//        if (e.getKeyCode() == KeyEvent.VK_R) return;
+//    }
 
 
     public void drawPaddle(){
-        GRect shapePaddle = new GRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
+        shapePaddle = new GRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
         shapePaddle.setFilled(true);
         shapePaddle.setFillColor(paddle.getColor());
         shapePaddle.setColor(paddle.getColor());
