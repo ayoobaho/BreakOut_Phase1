@@ -1,3 +1,5 @@
+import acm.util.RandomGenerator;
+
 import java.awt.*;
 
 public class Brick {
@@ -14,6 +16,8 @@ public class Brick {
         this.y = y;
         this.color = color;
     }
+
+    private Brick[][] bricks = new Brick[5][8];
 
     //getter and setter
     public double getX() {
@@ -54,5 +58,22 @@ public class Brick {
 
     public double getWidth() {
         return width;
+    }
+
+
+    RandomGenerator rgen = RandomGenerator.getInstance();
+    public void setBricks(){
+        for (int r=0; r<5; r++){
+            Color color = rgen.nextColor();
+            for (int c=0; c<8; c++){
+                double x = 39 + c*91;
+                double y = 60 + r*31;
+                bricks[r][c] = new Brick(x, y, color);
+            }
+        }
+    }
+
+    public Brick[][] getBricks(){
+        return bricks;
     }
 }

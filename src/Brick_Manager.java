@@ -1,3 +1,6 @@
+import acm.util.RandomGenerator;
+import java.awt.*;
+
 public class Brick_Manager {
     public void health_decrease(Brick brick){
         if (brick.getHealth() == 2) brick.setHealth(1);
