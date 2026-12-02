@@ -1,23 +1,15 @@
 public class Status {
     private int life = 3;
     private int score = 0;
-    private enum Game_Status {
+    public enum Game_Status {
         Ready,
         Running,
         Paused,
         Victory,
-        Game_Over;
-
-        private Game_Status cur_status;
-
-        public Game_Status getStatus(){
-            return cur_status;
-        }
-
-        public void setStatus(Game_Status new_status){
-            cur_status = new_status;
-        }
+        Game_Over
     }
+    private Game_Status cur_status = Game_Status.Ready;
+
 
     public int getScore() {
         return score;
@@ -33,5 +25,13 @@ public class Status {
 
     public void setLife(int life) {
         this.life = life;
+    }
+
+    public Game_Status getStatus(){
+        return cur_status;
+    }
+
+    public void setStatus(Game_Status new_status){
+        cur_status = new_status;
     }
 }
