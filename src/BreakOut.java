@@ -36,8 +36,11 @@ public class BreakOut extends GraphicsProgram{
 
     public void update_frame(){
         if (status.getState() == Status.Game_State.RUNNING){
+            double prevY = ball.getY();
+
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
+            ball_manager.paddle_collision(ball, paddle, prevY);
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
     }
