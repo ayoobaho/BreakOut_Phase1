@@ -27,6 +27,19 @@ public class BreakOut extends GraphicsProgram{
         drawBall();
 
         addKeyListeners();
+
+        while (true){
+            update_frame();
+            pause(1000.0/60);
+        }
+    }
+
+    public void update_frame(){
+        if (status.getState() == Status.Game_State.RUNNING){
+            ball_manager.move(ball);
+            ball_manager.wall_collision(ball);
+            shapeBall.setLocation(ball.getX(), ball.getY());
+        }
     }
 
     public void keyPressed(KeyEvent e){
@@ -60,7 +73,6 @@ public class BreakOut extends GraphicsProgram{
         if (e.getKeyCode() == KeyEvent.VK_SPACE && (status.getState() == Status.Game_State.READY)){
             status.setStatus(Status.Game_State.RUNNING);
             ball_manager.bounce_off_paddle(ball);
-            ball_manager.move(ball);
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
 
