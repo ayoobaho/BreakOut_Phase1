@@ -48,7 +48,8 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
-            //ball_manager.brick_collision(ball, brick);
+            brick_manager.check_collision(ball, bricks, ball_manager);
+            update_brick();
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
     }
@@ -125,6 +126,15 @@ public class BreakOut extends GraphicsProgram{
                 shapeBricks[r][c].setFillColor(brick.getColor());
                 shapeBricks[r][c].setColor(brick.getColor());
                 add(shapeBricks[r][c]);
+            }
+        }
+    }
+
+    public void update_brick() {
+        for (int r = 0; r < 5; r++) {
+            for (int c = 0; c < 8; c++) {
+                Brick brick = bricks[r][c];
+                if (brick.getHealth() == 0) remove(shapeBricks[r][c]);
             }
         }
     }
