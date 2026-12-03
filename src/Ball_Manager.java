@@ -100,7 +100,11 @@ public class Ball_Manager {
         else close_y = Math.min(ball.getCenter_y(), brick.getY()+ brick.getHeight());
         double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
                 Math.pow(ball.getCenter_y()-close_y, 2) );
-        if (dist <= ball.getRADIUS()) brick_reflect(ball, close_x, close_y);
+        if (dist <= ball.getRADIUS()){
+            int new_health = brick.getHealth()-1;
+            brick.setHealth(new_health);
+            brick_reflect(ball, close_x, close_y);
+        }
 
 
     }
