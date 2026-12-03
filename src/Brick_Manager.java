@@ -13,7 +13,8 @@ public class Brick_Manager {
 
 
     RandomGenerator rgen = RandomGenerator.getInstance();
-    public Brick[][] create_bricks(Brick[][] bricks){
+    public Brick[][] create_bricks(){
+        Brick[][] bricks = new Brick[5][8];
         for (int r=0; r<5; r++){
             Color color = rgen.nextColor();
             for (int c=0; c<8; c++){

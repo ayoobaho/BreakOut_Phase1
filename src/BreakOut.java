@@ -26,7 +26,7 @@ public class BreakOut extends GraphicsProgram{
         ball_manager = new Ball_Manager();
         status_manager = new Status_Manager();
         brick_manager = new Brick_Manager();
-        bricks = brick_manager.create_bricks(bricks);
+        bricks = brick_manager.create_bricks();
         shapeBricks = new GRect[5][8];
 
         drawPaddle();
