@@ -11,10 +11,9 @@ public class Brick_Manager {
         brick.setHealth(2);
     }
 
-    private Brick[][] bricks = new Brick[5][8];
 
     RandomGenerator rgen = RandomGenerator.getInstance();
-    public void setBricks(){
+    public Brick[][] create_bricks(Brick[][] bricks){
         for (int r=0; r<5; r++){
             Color color = rgen.nextColor();
             for (int c=0; c<8; c++){
@@ -23,9 +22,7 @@ public class Brick_Manager {
                 bricks[r][c] = new Brick(x, y, color);
             }
         }
-    }
 
-    public Brick[][] getBricks(){
         return bricks;
     }
 }

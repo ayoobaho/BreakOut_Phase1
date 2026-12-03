@@ -8,8 +8,8 @@ public class BreakOut extends GraphicsProgram{
     GRect shapePaddle;
     Ball ball;
     GOval shapeBall;
-    Brick brick;
-    GRect shapeBrick;
+    Brick[][] bricks;
+    GRect[][] shapeBricks;
     Status status;
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
@@ -25,12 +25,13 @@ public class BreakOut extends GraphicsProgram{
         paddle_manager = new Paddle_Manager();
         ball_manager = new Ball_Manager();
         status_manager = new Status_Manager();
-        brick = new Brick(100, 200, Color.MAGENTA);
         brick_manager = new Brick_Manager();
+        bricks = brick_manager.create_bricks(bricks);
+        shapeBricks = new GRect[5][8];
 
         drawPaddle();
         drawBall();
-        drawBrick();
+        drawBricks();
 
         addKeyListeners();
 
@@ -47,7 +48,7 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
-            ball_manager.brick_collision(ball, brick);
+            //ball_manager.brick_collision(ball, brick);
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
     }
@@ -114,11 +115,17 @@ public class BreakOut extends GraphicsProgram{
         add(shapeBall);
     }
 
-    public void drawBrick(){
-        shapeBrick = new GRect(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
-        shapeBrick.setFilled(true);
-        shapeBrick.setFillColor(brick.getColor());
-        shapeBrick.setColor(brick.getColor());
-        add(shapeBrick);
+    public void drawBricks(){
+        for (int r=0; r<5; r++){
+            for (int c=0; c<8; c++){
+                Brick brick = bricks[r][c];
+
+                shapeBricks[r][c] = new GRect (brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
+                shapeBricks[r][c].setFilled(true);
+                shapeBricks[r][c].setFillColor(brick.getColor());
+                shapeBricks[r][c].setColor(brick.getColor());
+                add(shapeBricks[r][c]);
+            }
+        }
     }
 }
