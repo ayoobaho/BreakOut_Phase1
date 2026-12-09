@@ -34,6 +34,8 @@ public class BreakOut extends GraphicsProgram{
     public void run(){
         setSize(800+14,600+60);
 
+        memoryScoreStorage = new InMemoryScoreStorage();
+
         paddle = new Paddle();
         ball = new Ball();
         status = new Status();
