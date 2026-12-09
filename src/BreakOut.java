@@ -19,6 +19,8 @@ public class BreakOut extends GraphicsProgram{
     String life_saver = " | Life : 3";
     GLabel key_function;
 
+    GLabel paused_message;
+
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
     Status_Manager status_manager;
@@ -51,6 +53,11 @@ public class BreakOut extends GraphicsProgram{
         key_function.setFont(new Font("Arial", Font.PLAIN, 20));
         add(key_function);
 
+        paused_message = new GLabel("Game Paused : press p to resume");
+        paused_message.setLocation((getWidth()/2.0)-150, (getHeight()/2.0));
+        paused_message.setColor(Color.WHITE);
+        paused_message.setFont(new Font("Arial", Font.PLAIN, 20));
+
         setBackground(Color.BLACK);
 
         drawPaddle();
@@ -69,6 +76,8 @@ public class BreakOut extends GraphicsProgram{
 
     public void update_frame(){
         if (status.getState() == Status.Game_State.RUNNING){
+            remove(paused_message);
+
             double prevX = ball.getX();
             double prevY = ball.getY();
 
@@ -92,6 +101,10 @@ public class BreakOut extends GraphicsProgram{
             }
             update_brick();
             shapeBall.setLocation(ball.getX(), ball.getY());
+        }
+
+        if (status.getState() == Status.Game_State.PAUSED){
+            add(paused_message);
         }
     }
 
