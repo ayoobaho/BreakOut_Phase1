@@ -128,10 +128,12 @@ public class BreakOut extends GraphicsProgram{
         }
         if (e.getKeyCode() == KeyEvent.VK_R){
             paddle.setX(400- paddle.getWidth()/2);
+            remove(shapePaddle);
             drawPaddle();
             status_manager.reset_game(status, ball, paddle, ball_manager);
+            remove(shapeBall);
             drawBall();
-            drawBricks();
+            //drawBricks();
         }
     }
     public void keyReleased(KeyEvent e){
