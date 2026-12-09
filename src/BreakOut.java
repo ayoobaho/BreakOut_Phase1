@@ -138,7 +138,7 @@ public class BreakOut extends GraphicsProgram{
             remove(victory_message);
             add(ready_message);
         }
-        if (status.getState() == Status.Game_State.READY){
+        if (status.getState() == Status.Game_State.VICTORY){
             add(victory_message);
         }
     }
