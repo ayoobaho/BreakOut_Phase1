@@ -223,6 +223,7 @@ public class BreakOut extends GraphicsProgram{
         score_saver = String.format("Score : %4d", status.getScore());
         score.setLabel(score_saver);
         add(score);
+
         int new_destroyed_bricks = brick_manager.getDestroyed_bricks()+1;
         brick_manager.setDestroyed_bricks(new_destroyed_bricks);
     }
