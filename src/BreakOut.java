@@ -127,6 +127,8 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.paddle_collision(ball, paddle, prevY);
             if (brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager)){
                 status_manager.add_score(status);
+                int new_destroyed_bricks = brick_manager.getDestroyed_bricks()+1;
+                brick_manager.setDestroyed_bricks(new_destroyed_bricks);
                 editScore();
             }
             update_brick();
@@ -138,8 +140,8 @@ public class BreakOut extends GraphicsProgram{
         }
 
         if (status.getState() == Status.Game_State.GAME_OVER){
-            add(game_over_message);
             memoryScoreStorage.saveHighScore(status.getScore());
+            add(game_over_message);
         }
 
         if (status.getState() == Status.Game_State.READY){
@@ -148,8 +150,8 @@ public class BreakOut extends GraphicsProgram{
             add(ready_message);
         }
         if (status.getState() == Status.Game_State.VICTORY){
-            add(victory_message);
             memoryScoreStorage.saveHighScore(status.getScore());
+            add(victory_message);
         }
     }
 
@@ -246,9 +248,6 @@ public class BreakOut extends GraphicsProgram{
         score_saver = String.format("Score : %4d", status.getScore());
         score.setLabel(score_saver);
         add(score);
-
-        int new_destroyed_bricks = brick_manager.getDestroyed_bricks()+1;
-        brick_manager.setDestroyed_bricks(new_destroyed_bricks);
     }
 
     public void editLife(){
