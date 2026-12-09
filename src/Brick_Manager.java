@@ -27,12 +27,16 @@ public class Brick_Manager {
         return bricks;
     }
 
-    public void check_collision(Ball ball, Brick[][] bricks, double prev_x, double prev_y, Ball_Manager ball_manager){
+    public boolean check_collision(Ball ball, Brick[][] bricks, double prev_x, double prev_y, Ball_Manager ball_manager){
         for (int r=0; r<5; r++){
             for (int c=0; c<8; c++){
                 Brick brick = bricks[r][c];
+                int old_health = brick.getHealth();
                 if (brick.getHealth()>0) ball_manager.brick_collision(ball, brick, prev_x, prev_y);
+                if (old_health > 0 && brick.getHealth() ==0)
+                    return true;
             }
         }
+        return false;
     }
 }
