@@ -1,6 +1,7 @@
 import acm.graphics.*;
 import acm.program.*;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.KeyEvent;
 
 public class BreakOut extends GraphicsProgram{
@@ -10,7 +11,11 @@ public class BreakOut extends GraphicsProgram{
     GOval shapeBall;
     Brick[][] bricks;
     GRect[][] shapeBricks;
+
     Status status;
+    GLabel score;
+    String score_saver = "Score : 0";
+
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
     Status_Manager status_manager;
@@ -22,6 +27,7 @@ public class BreakOut extends GraphicsProgram{
         paddle = new Paddle();
         ball = new Ball();
         status = new Status();
+
         paddle_manager = new Paddle_Manager();
         ball_manager = new Ball_Manager();
         status_manager = new Status_Manager();
@@ -29,11 +35,16 @@ public class BreakOut extends GraphicsProgram{
         bricks = brick_manager.create_bricks();
         shapeBricks = new GRect[5][8];
 
+        score = new GLabel(score_saver,0 , 30);
+        score.setColor(Color.WHITE);
+        score.setFont(new Font("Arial", Font.PLAIN, 20));
+
         setBackground(Color.BLACK);
 
         drawPaddle();
         drawBall();
         drawBricks();
+        editScore();
 
         addKeyListeners();
 
@@ -133,11 +144,22 @@ public class BreakOut extends GraphicsProgram{
         }
     }
 
+    public void editScore(){
+        score_saver = String.format("Score : %d", status.getScore());
+        score.setLabel(score_saver);
+        add(score);
+    }
+
     public void update_brick() {
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 8; c++) {
                 Brick brick = bricks[r][c];
-                if (brick.getHealth() == 0) remove(shapeBricks[r][c]);
+                if (brick.getHealth() == 0){
+                    remove(shapeBricks[r][c]);
+                    int new_score = status.getScore()+100;
+                    status.setScore(new_score);
+                    editScore();
+                }
             }
         }
     }
