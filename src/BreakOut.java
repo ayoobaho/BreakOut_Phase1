@@ -60,6 +60,9 @@ public class BreakOut extends GraphicsProgram{
             double prevY = ball.getY();
 
             ball_manager.move(ball);
+            if (ball.getCenter_y()+ ball.getRADIUS() >= 600){
+                status_manager.lose_life(status);
+            }
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
             if (brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager)){
