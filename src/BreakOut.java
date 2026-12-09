@@ -45,13 +45,13 @@ public class BreakOut extends GraphicsProgram{
 
     public void update_frame(){
         if (status.getState() == Status.Game_State.RUNNING){
-            double PrevX = ball.getX();
+            double prevX = ball.getX();
             double prevY = ball.getY();
 
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
-            brick_manager.check_collision(ball, bricks, ball_manager);
+            brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager);
             update_brick();
             shapeBall.setLocation(ball.getX(), ball.getY());
         }

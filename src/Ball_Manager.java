@@ -91,7 +91,7 @@ public class Ball_Manager {
 
     }
 
-    public void brick_collision(Ball ball, Brick brick){
+    public void brick_collision(Ball ball, Brick brick, double prev_x, double prev_y){
         double close_x;
         close_x = Math.max(brick.getX(), Math.min(ball.getCenter_x(), brick.getX()+ brick.getWidth()));
         double close_y;
@@ -99,6 +99,8 @@ public class Ball_Manager {
         double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
                 Math.pow(ball.getCenter_y()-close_y, 2) );
         if (dist <= ball.getRADIUS()){
+
+
             int new_health = brick.getHealth()-1;
             brick.setHealth(new_health);
             brick_reflect(ball, close_x, close_y);
