@@ -137,7 +137,8 @@ public class BreakOut extends GraphicsProgram{
             editScore();
             status.setLife(3);
             editLife();
-            //drawBricks();
+            bricks = brick_manager.create_bricks();
+            drawBricks();
         }
     }
     public void keyReleased(KeyEvent e){
