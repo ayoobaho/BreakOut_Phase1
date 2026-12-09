@@ -1,5 +1,3 @@
-import acm.util.RandomGenerator;
-
 import java.awt.*;
 
 public class Brick {

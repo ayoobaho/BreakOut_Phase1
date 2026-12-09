@@ -29,6 +29,8 @@ public class BreakOut extends GraphicsProgram{
         bricks = brick_manager.create_bricks();
         shapeBricks = new GRect[5][8];
 
+        setBackground(Color.BLACK);
+
         drawPaddle();
         drawBall();
         drawBricks();
@@ -43,6 +45,7 @@ public class BreakOut extends GraphicsProgram{
 
     public void update_frame(){
         if (status.getState() == Status.Game_State.RUNNING){
+            double PrevX = ball.getX();
             double prevY = ball.getY();
 
             ball_manager.move(ball);

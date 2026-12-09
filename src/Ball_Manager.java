@@ -105,7 +105,5 @@ public class Ball_Manager {
             brick.setHealth(new_health);
             brick_reflect(ball, close_x, close_y);
         }
-
-
     }
 }
