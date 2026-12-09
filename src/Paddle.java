@@ -11,7 +11,7 @@ public class Paddle {
     //constructor
     public Paddle(){
         x = 400-width/2;
-        speed = 8;
+        speed = 16;
     }
 
     //getter and setter
