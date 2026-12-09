@@ -93,11 +93,9 @@ public class Ball_Manager {
 
     public void brick_collision(Ball ball, Brick brick){
         double close_x;
-        if (ball.getCenter_x() < brick.getX()) close_x = brick.getX();
-        else close_x = Math.min(ball.getCenter_x(), brick.getX()+ brick.getWidth());
+        close_x = Math.max(brick.getX(), Math.min(ball.getCenter_x(), brick.getX()+ brick.getWidth()));
         double close_y;
-        if (ball.getCenter_y() < brick.getY()) close_y = brick.getY();
-        else close_y = Math.min(ball.getCenter_y(), brick.getY()+ brick.getHeight());
+        close_y = Math.max(brick.getY(), Math.min(ball.getCenter_y(), brick.getY()+ brick.getHeight()));
         double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
                 Math.pow(ball.getCenter_y()-close_y, 2) );
         if (dist <= ball.getRADIUS()){
