@@ -71,7 +71,7 @@ public class Ball_Manager {
         }
     }
 
-    public void brick_reflect(Ball ball, double close_x, double close_y){
+    public void brick_reflect(Ball ball, double close_x, double close_y, double prev_x, double prev_y){
         double diff_x = Math.abs(ball.getX()-close_x);
         double diff_y = Math.abs(ball.getY()-close_y);
         if (diff_x>diff_y){
@@ -99,11 +99,9 @@ public class Ball_Manager {
         double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
                 Math.pow(ball.getCenter_y()-close_y, 2) );
         if (dist <= ball.getRADIUS()){
-
-
             int new_health = brick.getHealth()-1;
             brick.setHealth(new_health);
-            brick_reflect(ball, close_x, close_y);
+            brick_reflect(ball, close_x, close_y, prev_x, prev_y);
         }
     }
 }
