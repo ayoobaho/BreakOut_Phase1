@@ -2,13 +2,28 @@ import acm.util.RandomGenerator;
 import java.awt.*;
 
 public class Brick_Manager {
+    private int destroyed_bricks =0;
+
     public void health_decrease(Brick brick){
         if (brick.getHealth() == 2) brick.setHealth(1);
         if (brick.getHealth() == 1) brick.setHealth(0);
     }
 
+    public int getDestroyed_bricks() {
+        return destroyed_bricks;
+    }
+
+    public void setDestroyed_bricks(int destroyed_bricks) {
+        this.destroyed_bricks = destroyed_bricks;
+    }
+
+    public void reset_destroyed_bricks(){
+        this.destroyed_bricks = 0;
+    }
+
     public void reset_state(Brick brick){
         brick.setHealth(2);
+        reset_destroyed_bricks();
     }
 
 
