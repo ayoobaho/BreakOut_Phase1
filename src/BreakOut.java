@@ -137,6 +137,7 @@ public class BreakOut extends GraphicsProgram{
             editScore();
             status.setLife(3);
             editLife();
+            remove_brick();
             bricks = brick_manager.create_bricks();
             drawBricks();
         }
@@ -195,6 +196,15 @@ public class BreakOut extends GraphicsProgram{
                 if (brick.getHealth() == 0){
                     remove(shapeBricks[r][c]);
                 }
+            }
+        }
+    }
+
+    public void remove_brick() {
+        for (int r = 0; r < 5; r++) {
+            for (int c = 0; c < 8; c++) {
+                Brick brick = bricks[r][c];
+                remove(shapeBricks[r][c]);
             }
         }
     }
