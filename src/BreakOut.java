@@ -63,7 +63,8 @@ public class BreakOut extends GraphicsProgram{
         paused_message.setColor(Color.WHITE);
         paused_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        game_over_message = new GLabel("Game Over : press r to reset");
+        String game_overMessage = String.format("GAME OVER! \n Highest Score : %d \n press r to reset", memoryScoreStorage.loadHighScore());
+        game_over_message = new GLabel(game_overMessage);
         game_over_message.setLocation((getWidth()/2.0)-150, (getHeight()/2.0));
         game_over_message.setColor(Color.RED);
         game_over_message.setFont(new Font("Arial", Font.PLAIN, 20));
