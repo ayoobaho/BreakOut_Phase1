@@ -22,6 +22,7 @@ public class BreakOut extends GraphicsProgram{
     GLabel paused_message;
     GLabel game_over_message;
     GLabel ready_message;
+    GLabel victory_message;
 
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
@@ -69,6 +70,11 @@ public class BreakOut extends GraphicsProgram{
         ready_message.setLocation((getWidth()/2.0)-100, (getHeight()/2.0));
         ready_message.setColor(Color.WHITE);
         ready_message.setFont(new Font("Arial", Font.PLAIN, 20));
+
+        victory_message = new GLabel("VICTORY!\n press r to reset");
+        victory_message.setLocation((getWidth()/2.0)-100, (getHeight()/2.0));
+        victory_message.setColor(Color.ORANGE);
+        victory_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
         setBackground(Color.BLACK);
 
@@ -129,7 +135,11 @@ public class BreakOut extends GraphicsProgram{
 
         if (status.getState() == Status.Game_State.READY){
             remove(game_over_message);
+            remove(victory_message);
             add(ready_message);
+        }
+        if (status.getState() == Status.Game_State.READY){
+            add(victory_message);
         }
     }
 
