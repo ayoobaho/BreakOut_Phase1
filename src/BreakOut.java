@@ -179,7 +179,7 @@ public class BreakOut extends GraphicsProgram{
             status.setLife(3);
             editLife();
             remove_brick();
-            bricks = brick_manager.create_bricks();
+            //bricks = brick_manager.create_bricks();
             drawBricks();
         }
     }
@@ -208,6 +208,7 @@ public class BreakOut extends GraphicsProgram{
         for (int r=0; r<5; r++){
             for (int c=0; c<8; c++){
                 Brick brick = bricks[r][c];
+                brick_manager.reset_state(bricks[r][c]);
 
                 shapeBricks[r][c] = new GRect (brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
                 shapeBricks[r][c].setFilled(true);
