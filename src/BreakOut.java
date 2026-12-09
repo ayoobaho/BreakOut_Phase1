@@ -15,6 +15,8 @@ public class BreakOut extends GraphicsProgram{
     Status status;
     GLabel score;
     String score_saver = "Score : 0";
+    GLabel life;
+    String life_saver = "| Life : 3"
 
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
@@ -36,6 +38,10 @@ public class BreakOut extends GraphicsProgram{
         shapeBricks = new GRect[5][8];
 
         score = new GLabel(score_saver,0 , 30);
+        score.setColor(Color.WHITE);
+        score.setFont(new Font("Arial", Font.PLAIN, 20));
+
+        life = new GLabel(life_saver,0 , 30+score.getWidth());
         score.setColor(Color.WHITE);
         score.setFont(new Font("Arial", Font.PLAIN, 20));
 
@@ -62,6 +68,7 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.move(ball);
             if (ball.getCenter_y()+ ball.getRADIUS() >= 600){
                 status_manager.lose_life(status);
+                editLife();
             }
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
@@ -154,6 +161,12 @@ public class BreakOut extends GraphicsProgram{
         score_saver = String.format("Score : %d", status.getScore());
         score.setLabel(score_saver);
         add(score);
+    }
+
+    public void editLife(){
+        life_saver = String.format("| Life : %d", status.getLife());
+        life.setLabel(life_saver);
+        add(life);
     }
 
     public void update_brick() {
