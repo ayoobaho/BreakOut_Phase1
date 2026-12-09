@@ -71,7 +71,7 @@ public class Ball_Manager {
         }
     }
 
-    public void brick_reflect(Ball ball, double close_x, double close_y, double prev_x, double prev_y){
+    public void brick_reflect(Ball ball, double close_x, double close_y){
         double diff_x = Math.abs(ball.getX()-close_x);
         double diff_y = Math.abs(ball.getY()-close_y);
         if (diff_x>diff_y){
@@ -99,9 +99,29 @@ public class Ball_Manager {
         double dist = Math.sqrt(Math.pow(ball.getCenter_x()-close_x, 2) +
                 Math.pow(ball.getCenter_y()-close_y, 2) );
         if (dist <= ball.getRADIUS()){
+            double prev_center_x = prev_x + ball.getRADIUS();
+            double prev_center_y = prev_y + ball.getRADIUS();
+
+            if (prev_center_y + ball.getRADIUS() <= brick.getY()) {
+                ball.setY(brick.getY() - 2 * ball.getRADIUS());
+                ball.setVelocity_y(-Math.abs(ball.getVelocity_y()));
+            }
+            else if (prev_center_y - ball.getRADIUS() >= brick.getY() + brick.getHeight()) {
+                ball.setY(brick.getY() + brick.getHeight());
+                ball.setVelocity_y(Math.abs(ball.getVelocity_y()));
+            }
+            else if (prev_center_x + ball.getRADIUS() <= brick.getX()) {
+                ball.setX(brick.getX() - 2 * ball.getRADIUS());
+                ball.setVelocity_x(-Math.abs(ball.getVelocity_x()));
+            }
+            else if (prev_center_x - ball.getRADIUS() >= brick.getX() + brick.getWidth()) {
+                ball.setX(brick.getX() + brick.getWidth());
+                ball.setVelocity_x(Math.abs(ball.getVelocity_x()));
+            }
+
             int new_health = brick.getHealth()-1;
             brick.setHealth(new_health);
-            brick_reflect(ball, close_x, close_y, prev_x, prev_y);
+            brick_reflect(ball, close_x, close_y);
         }
     }
 }
