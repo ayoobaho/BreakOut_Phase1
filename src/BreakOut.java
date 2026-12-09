@@ -14,7 +14,7 @@ public class BreakOut extends GraphicsProgram{
 
     Status status;
     GLabel score;
-    String score_saver = "Score : 0";
+    String score_saver = "Score : 0000";
     GLabel life;
     String life_saver = " | Life : 3";
 
@@ -162,7 +162,7 @@ public class BreakOut extends GraphicsProgram{
     }
 
     public void editScore(){
-        score_saver = String.format("Score : %d", status.getScore());
+        score_saver = String.format("Score : %4d", status.getScore());
         score.setLabel(score_saver);
         add(score);
     }
