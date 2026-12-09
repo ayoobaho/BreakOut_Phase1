@@ -73,7 +73,7 @@ public class BreakOut extends GraphicsProgram{
 
         ready_message = new GLabel("Press space to start");
         ready_message.setLocation((getWidth()/2.0)-100, (getHeight()/2.0));
-        ready_message.setColor(Color.WHITE);
+        ready_message.setColor(Color.YELLOW);
         ready_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
 
