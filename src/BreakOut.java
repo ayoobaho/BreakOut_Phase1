@@ -133,6 +133,10 @@ public class BreakOut extends GraphicsProgram{
             status_manager.reset_game(status, ball, paddle, ball_manager);
             remove(shapeBall);
             drawBall();
+            status.setScore(0);
+            editScore();
+            status.setLife(3);
+            editLife();
             //drawBricks();
         }
     }
