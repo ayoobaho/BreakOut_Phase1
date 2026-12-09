@@ -71,7 +71,7 @@ public class BreakOut extends GraphicsProgram{
                 status_manager.lose_life(status);
                 editLife();
                 if (status.getLife() > 0){
-
+                    status_manager.reset_game(status, ball, paddle, ball_manager);
                 }
             }
             ball_manager.wall_collision(ball);
@@ -123,7 +123,7 @@ public class BreakOut extends GraphicsProgram{
             status_manager.pause_resume_game(status);
         }
         if (e.getKeyCode() == KeyEvent.VK_R) {
-            status_manager.reset_game(status);
+            status_manager.reset_game(status, ball, paddle, ball_manager);
         }
     }
     public void keyReleased(KeyEvent e){
