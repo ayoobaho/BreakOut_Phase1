@@ -126,7 +126,8 @@ public class BreakOut extends GraphicsProgram{
         if (e.getKeyCode() == KeyEvent.VK_P){
             status_manager.pause_resume_game(status);
         }
-        if (e.getKeyCode() == KeyEvent.VK_R) {
+        if (e.getKeyCode() == KeyEvent.VK_R){
+            paddle.setX(400- paddle.getWidth()/2);
             status_manager.reset_game(status, ball, paddle, ball_manager);
             drawBricks();
         }
