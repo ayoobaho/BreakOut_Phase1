@@ -62,7 +62,10 @@ public class BreakOut extends GraphicsProgram{
             ball_manager.move(ball);
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
-            brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager);
+            if (brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager)){
+                status_manager.add_score(status);
+                editScore();
+            }
             update_brick();
             shapeBall.setLocation(ball.getX(), ball.getY());
         }
@@ -156,9 +159,6 @@ public class BreakOut extends GraphicsProgram{
                 Brick brick = bricks[r][c];
                 if (brick.getHealth() == 0){
                     remove(shapeBricks[r][c]);
-                    int new_score = status.getScore()+100;
-                    status.setScore(new_score);
-                    editScore();
                 }
             }
         }
