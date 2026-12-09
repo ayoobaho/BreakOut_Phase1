@@ -71,25 +71,24 @@ public class Ball_Manager {
         }
     }
 
-    public void brick_reflect(Ball ball, double close_x, double close_y){
-        double diff_x = Math.abs(ball.getX()-close_x);
-        double diff_y = Math.abs(ball.getY()-close_y);
-        if (diff_x>diff_y){
-            double new_velocity = -ball.getVelocity_x();
-            ball.setVelocity_x(new_velocity);
-        }
-        else if (diff_x<diff_y){
-            double new_velocity = -ball.getVelocity_y();
-            ball.setVelocity_y(new_velocity);
-        }
-        else{
-            double new_velocity_x = -ball.getVelocity_x();
-            double new_velocity_y = -ball.getVelocity_y();
-            ball.setVelocity_x(new_velocity_x);
-            ball.setVelocity_y(new_velocity_y);
-        }
-
-    }
+//    public void brick_reflect(Ball ball, double close_x, double close_y){
+//        double diff_x = Math.abs(ball.getX()-close_x);
+//        double diff_y = Math.abs(ball.getY()-close_y);
+//        if (diff_x>diff_y){
+//            double new_velocity = -ball.getVelocity_x();
+//            ball.setVelocity_x(new_velocity);
+//        }
+//        else if (diff_x<diff_y){
+//            double new_velocity = -ball.getVelocity_y();
+//            ball.setVelocity_y(new_velocity);
+//        }
+//        else{
+//            double new_velocity_x = -ball.getVelocity_x();
+//            double new_velocity_y = -ball.getVelocity_y();
+//            ball.setVelocity_x(new_velocity_x);
+//            ball.setVelocity_y(new_velocity_y);
+//        }
+//    }
 
     public void brick_collision(Ball ball, Brick brick, double prev_x, double prev_y){
         double close_x;
@@ -121,7 +120,7 @@ public class Ball_Manager {
 
             int new_health = brick.getHealth()-1;
             brick.setHealth(new_health);
-            brick_reflect(ball, close_x, close_y);
+            //brick_reflect(ball, close_x, close_y);
         }
     }
 }
