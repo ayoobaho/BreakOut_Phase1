@@ -74,6 +74,9 @@ public class BreakOut extends GraphicsProgram{
                     pause(1000);
                     status_manager.reset_game(status, ball, paddle, ball_manager);
                 }
+                if (status.getLife() ==0){
+                    status_manager.game_over(status, ball, paddle, ball_manager);
+                }
             }
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);

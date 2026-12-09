@@ -22,4 +22,8 @@ public class Status_Manager {
         ball_manager.reset_state(ball, paddle);
         status.setStatus(Status.Game_State.READY);
     }
+
+    public void game_over(Status status, Ball ball, Paddle paddle, Ball_Manager ball_manager){
+        reset_game(status, ball, paddle, ball_manager);
+    }
 }
