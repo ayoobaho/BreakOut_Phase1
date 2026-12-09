@@ -17,6 +17,7 @@ public class BreakOut extends GraphicsProgram{
     String score_saver = "Score : 0000";
     GLabel life;
     String life_saver = " | Life : 3";
+    GLabel key_function;
 
     Paddle_Manager paddle_manager;
     Ball_Manager ball_manager;
@@ -44,6 +45,11 @@ public class BreakOut extends GraphicsProgram{
         life = new GLabel(life_saver, score.getWidth() , 30);
         life.setColor(Color.WHITE);
         life.setFont(new Font("Arial", Font.PLAIN, 20));
+
+        key_function = new GLabel(" | Press p for Pause/Press r for Reset", score.getWidth()+life.getWidth(), 30);
+        key_function.setColor(Color.WHITE);
+        key_function.setFont(new Font("Arial", Font.PLAIN, 20));
+        add(key_function);
 
         setBackground(Color.BLACK);
 
