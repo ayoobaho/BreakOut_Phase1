@@ -111,10 +111,11 @@ public class BreakOut extends GraphicsProgram{
                 if (status.getLife() ==0){
                     status.setStatus(Status.Game_State.GAME_OVER);
                 }
-                if (brick_manager.getDestroyed_bricks() == 40){
-                    status.setStatus(Status.Game_State.VICTORY);
-                }
             }
+            if (brick_manager.getDestroyed_bricks() == 40){
+                status.setStatus(Status.Game_State.VICTORY);
+            }
+
             ball_manager.wall_collision(ball);
             ball_manager.paddle_collision(ball, paddle, prevY);
             if (brick_manager.check_collision(ball, bricks, prevX, prevY, ball_manager)){
