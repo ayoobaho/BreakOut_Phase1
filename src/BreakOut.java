@@ -29,6 +29,8 @@ public class BreakOut extends GraphicsProgram{
     Status_Manager status_manager;
     Brick_Manager brick_manager;
 
+    InMemoryScoreStorage memoryScoreStorage;
+
     public void run(){
         setSize(800+14,600+60);
 
@@ -132,6 +134,7 @@ public class BreakOut extends GraphicsProgram{
 
         if (status.getState() == Status.Game_State.GAME_OVER){
             add(game_over_message);
+            memoryScoreStorage.saveHighScore(status.getScore());
         }
 
         if (status.getState() == Status.Game_State.READY){
@@ -141,6 +144,7 @@ public class BreakOut extends GraphicsProgram{
         }
         if (status.getState() == Status.Game_State.VICTORY){
             add(victory_message);
+            memoryScoreStorage.saveHighScore(status.getScore());
         }
     }
 
