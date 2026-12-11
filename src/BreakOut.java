@@ -56,7 +56,7 @@ public class BreakOut extends GraphicsProgram{
         life.setColor(Color.WHITE);
         life.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        key_function = new GLabel(" | Press p for Pause/Press r for Reset/Press f for File Storing/Press m for Memory Storing", score.getWidth()+life.getWidth(), 30);
+        key_function = new GLabel(" | Press p/r for Pause/Reset | Press f/m for File/Memory Storing", score.getWidth()+life.getWidth(), 30);
         key_function.setColor(Color.WHITE);
         key_function.setFont(new Font("Arial", Font.PLAIN, 20));
         add(key_function);
@@ -66,7 +66,7 @@ public class BreakOut extends GraphicsProgram{
         paused_message.setColor(Color.WHITE);
         paused_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        game_overMessage = String.format("GAME OVER! \n press r to reset"));
+        game_overMessage = String.format("GAME OVER! \n press r to reset");
         game_over_message = new GLabel(game_overMessage);
         game_over_message.setLocation((getWidth()/2.0)-150, (getHeight()/2.0));
         game_over_message.setColor(Color.RED);
