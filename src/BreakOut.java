@@ -143,7 +143,7 @@ public class BreakOut extends GraphicsProgram{
 
         if (status.getState() == Status.Game_State.GAME_OVER){
             memoryScoreStorage.saveHighScore(status.getScore());
-            game_overMessage = String.format("GAME OVER! \n Highest Score : %d \n press r to reset", memoryScoreStorage.loadHighScore());
+            game_overMessage = String.format("GAME OVER! \n press r to reset");
             game_over_message.setLabel(game_overMessage);
             add(game_over_message);
         }
@@ -155,7 +155,7 @@ public class BreakOut extends GraphicsProgram{
         }
         if (status.getState() == Status.Game_State.VICTORY){
             memoryScoreStorage.saveHighScore(status.getScore());
-            victoryMessage = String.format("VICTORY! \n Highest Score : %d \n press r to reset", memoryScoreStorage.loadHighScore());
+            victoryMessage = String.format("VICTORY! \n Score : %d \n press r to reset", status.getScore());
             victory_message.setLabel(victoryMessage);
             add(victory_message);
         }
