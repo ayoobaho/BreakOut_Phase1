@@ -31,12 +31,10 @@ public class BreakOut extends GraphicsProgram{
     Status_Manager status_manager;
     Brick_Manager brick_manager;
 
-    InMemoryScoreStorage memoryScoreStorage;
+    HighScoreStorage highScoreStorage;
 
     public void run(){
         setSize(800+14,600+60);
-
-        memoryScoreStorage = new InMemoryScoreStorage();
 
         paddle = new Paddle();
         ball = new Ball();
@@ -67,7 +65,7 @@ public class BreakOut extends GraphicsProgram{
         paused_message.setColor(Color.WHITE);
         paused_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        game_overMessage = String.format("GAME OVER! \n Highest Score : %d \n press r to reset", memoryScoreStorage.loadHighScore());
+        game_overMessage = String.format("GAME OVER! \n Highest Score : %d \n press r to reset", highScoreStorage.loadHighScore());
         game_over_message = new GLabel(game_overMessage);
         game_over_message.setLocation((getWidth()/2.0)-150, (getHeight()/2.0));
         game_over_message.setColor(Color.RED);
@@ -79,7 +77,7 @@ public class BreakOut extends GraphicsProgram{
         ready_message.setFont(new Font("Arial", Font.PLAIN, 20));
 
 
-        victoryMessage = String.format("VICTORY! \n Highest Score : %d \n press r to reset", memoryScoreStorage.loadHighScore());
+        victoryMessage = String.format("VICTORY! \n Highest Score : %d \n press r to reset", highScoreStorage.loadHighScore());
         victory_message = new GLabel(victoryMessage);
         victory_message.setLocation((getWidth()/2.0)-100, (getHeight()/2.0));
         victory_message.setColor(Color.ORANGE);
@@ -142,7 +140,7 @@ public class BreakOut extends GraphicsProgram{
         }
 
         if (status.getState() == Status.Game_State.GAME_OVER){
-            memoryScoreStorage.saveHighScore(status.getScore());
+            highScoreStorage.saveHighScore(status.getScore());
             game_overMessage = String.format("GAME OVER! \n press r to reset");
             game_over_message.setLabel(game_overMessage);
             add(game_over_message);
@@ -154,7 +152,7 @@ public class BreakOut extends GraphicsProgram{
             add(ready_message);
         }
         if (status.getState() == Status.Game_State.VICTORY){
-            memoryScoreStorage.saveHighScore(status.getScore());
+            highScoreStorage.saveHighScore(status.getScore());
             victoryMessage = String.format("VICTORY! \n Score : %d \n press r to reset", status.getScore());
             victory_message.setLabel(victoryMessage);
             add(victory_message);
