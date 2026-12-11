@@ -32,6 +32,7 @@ public class BreakOut extends GraphicsProgram{
     Brick_Manager brick_manager;
 
     HighScoreStorage highScoreStorage;
+    boolean change_storage;
 
     public void run(){
         setSize(800+14,600+60);
@@ -133,6 +134,7 @@ public class BreakOut extends GraphicsProgram{
             }
             update_brick();
             shapeBall.setLocation(ball.getX(), ball.getY());
+            changeStorage(change_storage);
         }
 
         if (status.getState() == Status.Game_State.PAUSED){
@@ -211,6 +213,11 @@ public class BreakOut extends GraphicsProgram{
             //bricks = brick_manager.create_bricks();
             drawBricks();
         }
+
+        if (e.getKeyCode() == KeyEvent.VK_F)
+            change_storage = true;
+        if (e.getKeyCode() == KeyEvent.VK_M)
+            change_storage = false;
     }
     public void keyReleased(KeyEvent e){
         return;
@@ -278,5 +285,12 @@ public class BreakOut extends GraphicsProgram{
                 remove(shapeBricks[r][c]);
             }
         }
+    }
+
+    public void changeStorage(boolean use_file_storage){
+        if (use_file_storage)
+            highScoreStorage = new FileScoreStorage();
+        else
+            highScoreStorage = new InMemoryScoreStorage();
     }
 }
