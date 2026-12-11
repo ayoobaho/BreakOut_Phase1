@@ -24,5 +24,11 @@ public class FileScoreStorage implements HighScoreStorage{
 
     @Override
     public void saveHighScore(int high_score){
+        if (high_score > loadHighScore())
+            try(BufferedWriter bw = new BufferedWriter(new FileWriter("highScore.txt"))){
+                bw.write(Integer.toString(high_score));
+            } catch (IOException ex){
+                System.out.println("error writing to file");
+            }
     }
 }
