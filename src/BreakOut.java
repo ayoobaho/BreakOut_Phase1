@@ -56,7 +56,7 @@ public class BreakOut extends GraphicsProgram{
         life.setColor(Color.WHITE);
         life.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        key_function = new GLabel(" | Press p for Pause/Press r for Reset", score.getWidth()+life.getWidth(), 30);
+        key_function = new GLabel(" | Press p for Pause/Press r for Reset/Press f for File Storing/Press m for Memory Storing", score.getWidth()+life.getWidth(), 30);
         key_function.setColor(Color.WHITE);
         key_function.setFont(new Font("Arial", Font.PLAIN, 20));
         add(key_function);
